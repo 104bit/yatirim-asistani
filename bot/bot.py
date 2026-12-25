@@ -178,7 +178,8 @@ def set_webhook():
         await bot.set_webhook(webhook_url)
     
     asyncio.run(set_hook())
-    return f"Webhook set to {webhook_url}", 200
+    # webhook_url token içerir, yanıtta asla gösterme
+    return "Webhook ayarlandı", 200
 
 
 if __name__ == "__main__":

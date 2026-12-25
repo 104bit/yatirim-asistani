@@ -209,7 +209,7 @@ class TestGetNews:
         
         assert "news" in result or "err" in result
         if "news" in result:
-            assert "sent" in result  # Sentiment
+            assert "sentiment" in result
 
 
 # =============================================================================

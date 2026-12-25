@@ -315,17 +315,18 @@ def should_continue(state: AgentState) -> str:
     if state.get("final_report"):
         return "end"
     
-    # If we have a draft answer, go to reflection
-    if state.get("draft_answer"):
-        return "reflect"
-    
-    # Check last message for tool calls
+    # Check last message for tool calls. This must come before the draft check:
+    # a rejected draft stays in the state and would block the new tool calls.
     messages = state.get("messages", [])
     if messages:
         last = messages[-1]
         if hasattr(last, 'tool_calls') and last.tool_calls:
             if state.get("iteration", 0) < 3:
                 return "tools"
+    
+    # If we have a draft answer, go to reflection
+    if state.get("draft_answer"):
+        return "reflect"
     
     # No tool calls and no draft - check content
     if messages:
